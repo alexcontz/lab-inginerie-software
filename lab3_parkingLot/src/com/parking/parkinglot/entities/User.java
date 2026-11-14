@@ -22,7 +22,7 @@ public class User implements Serializable {
     private String email;
 
     @Basic
-    @Column(name = "password", nullable = false, length = 255)
+    @Column(name = "password", length = 255)
     private String password;
 
     @OneToMany(mappedBy = "owner", orphanRemoval = true, cascade = CascadeType.ALL)

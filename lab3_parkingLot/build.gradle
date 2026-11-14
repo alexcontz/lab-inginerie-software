@@ -13,6 +13,7 @@ repositories {
 dependencies {
     // Jakarta EE 11 API (compileOnly since GlassFish provides the runtime implementation)
     compileOnly 'jakarta.platform:jakarta.jakartaee-api:11.0.0'
+    compileOnly 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'
 }
 
 // -----------------------------------------------------------------------------
@@ -226,6 +227,7 @@ tasks.register('runServer', Exec) {
         println "🚀 GlassFish Server Starting..."
         println "🔗 WebApp (JSP):  http://${httpHost}:${httpPort}${appContext}/index.jsp"
         println "🔗 Cars Servlet:  http://${httpHost}:${httpPort}${appContext}/Cars"
+        println "🔗 Users Servlet: http://${httpHost}:${httpPort}${appContext}/Users"
         println "🔗 Base URL:      http://${httpHost}:${httpPort}${appContext}/"
         println "🔗 Admin Console: http://${httpHost}:${adminPort}/"
         println "📁 Deploy Dir:    ${glassfishAutodeployDir}"
@@ -319,6 +321,7 @@ tasks.register('hotReload', Copy) {
             println "⚡ Hot Reload Complete! (GlassFish is running and picking up updated WAR)"
             println "🔗 WebApp (JSP):  http://${httpHost}:${httpPort}${appContext}/index.jsp"
             println "🔗 Cars Servlet:  http://${httpHost}:${httpPort}${appContext}/Cars"
+            println "🔗 Users Servlet: http://${httpHost}:${httpPort}${appContext}/Users"
             println "🔗 Base URL:      http://${httpHost}:${httpPort}${appContext}/"
             println "ℹ️  Note: If EclipseLink re-initializes, '[EclipseLink-4002] Duplicate foreign key' is intended."
         } else {

@@ -69,9 +69,18 @@ All commands should be executed from the project root (`lab3_parkingLot/`):
 
 ## 🏗️ Architecture & Conventions
 
-1. **Jakarta EE 11 API:**
-   - Provided via `compileOnly 'jakarta.platform:jakarta.jakartaee-api:11.0.0'` in `build.gradle` (GlassFish provides the runtime implementation).
-2. **Jakarta Persistence (JPA) & MySQL:**
+1. **Jakarta EE 11 API & JSTL:**
+   - Provided via `compileOnly 'jakarta.platform:jakarta.jakartaee-api:11.0.0'` and `compileOnly 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'` in `build.gradle` (GlassFish provides runtime implementations).
+2. **Enterprise Jakarta Beans (EJB) & CDI:**
+   - **Session Beans (`src/com/parking/parkinglot/ejb/`):**
+     - `CarsBean`: `@Stateless` session bean querying `Car` entities via `EntityManager` and mapping to `CarDto`.
+     - `UsersBean`: `@Stateless` session bean querying `User` entities via `EntityManager` and mapping to `UserDto`.
+   - **Dependency Injection (`@Inject`):**
+     - Servlets `Cars` and `Users` inject `CarsBean` and `UsersBean` via CDI.
+3. **Data Transfer Objects (DTO) (`src/com/parking/parkinglot/common/`):**
+   - `CarDto`: Encapsulates `id`, `licensePlate`, `parkingSpot`, and `ownerName`.
+   - `UserDto`: Encapsulates `id`, `username`, and `email`.
+4. **Jakarta Persistence (JPA) & MySQL:**
    - **Entities (`src/com/parking/parkinglot/entities/`):**
      - `User`: Mapped to `users` table (`@Table(name = "users")`), with fields `id` (PK, auto-increment), `username` (unique), `email` (unique), `password`, and `@OneToMany` relationship to `Car`.
      - `Car`: Mapped to `cars` table (`@Table(name = "cars")`), with fields `id` (PK, auto-increment), `licensePlate` (`license_plate`, unique), `parkingSpot` (`parking_spot`, unique), and `@ManyToOne` relationship to `User` (`owner_id` FK).
@@ -85,9 +94,10 @@ All commands should be executed from the project root (`lab3_parkingLot/`):
      - Driver: MySQL Connector/J (`lib/mysql-connector-j-8.0.31.jar`), placed in `${GLASSFISH_DOMAINS_DIR}/${GLASSFISH_DOMAIN}/lib/`.
      - Pool name: `ParkingLotConnectionPool` (`javax.sql.XADataSource` -> `com.mysql.cj.jdbc.MysqlDataSource`).
      - JNDI Resource: `jdbc/ParkingLotResource`.
-3. **Web Resources:**
+5. **Web Resources & JSTL:**
    - JSP and web files reside under `src/` (e.g. `src/index.jsp`, `src/about.jsp`, `src/WEB-INF/pages/`) and are packaged at the root of the WAR archive.
-4. **Context Path:**
+   - Views `cars.jsp` and `users.jsp` use JSTL (`c:forEach`) to render lists of DTOs.
+6. **Context Path:**
    - Defined by the war archive name: `<APP_NAME>.war` -> `/<APP_NAME>`.
    - Base endpoint URL: `http://<HTTP_HOST>:<HTTP_PORT>/<APP_CONTEXT>/index.jsp`.
 

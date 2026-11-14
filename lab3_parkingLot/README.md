@@ -9,18 +9,24 @@ A Jakarta EE 11 web application running on Eclipse GlassFish 8, introducing Jaka
 
 ## ✨ Features
 
+- **Enterprise Jakarta Beans (EJB) & Business Logic:**
+  - **Stateless Session Beans:** `CarsBean` and `UsersBean` annotated with `@Stateless` encapsulating database query logic via `EntityManager`.
+  - **Data Transfer Objects (DTO):** `CarDto` and `UserDto` decoupling presentation from persistent entities.
+  - **Contexts and Dependency Injection (CDI):** Servlets link directly to EJBs using `@Inject`.
 - **Jakarta Persistence (JPA) & MySQL:**
   - **Entity Model:** `User` (`com.parking.parkinglot.entities.User`) and `Car` (`com.parking.parkinglot.entities.Car`).
   - **Relational Mapping:** `@OneToMany` bidirectional association (`User.cars` <-> `Car.owner` via `owner_id` foreign key).
   - **Auto Schema Generation:** Configured in `persistence.xml` with `jakarta.persistence.schema-generation.database.action` = `create-or-extend-tables`, creating physical tables (`users`, `cars`) upon application deployment.
   - **Connection Pooling & JNDI:** GlassFish JDBC connection pool `ParkingLotConnectionPool` connecting to MySQL database `ParkingLot` with user `ParkingLotUser`, exposed via JNDI resource `jdbc/ParkingLotResource`.
-- **Jakarta Servlets:** Implements the `Cars` servlet (`@WebServlet(name = "Cars", value = "/Cars")`) forwarding data attributes (e.g. `numberOfFreeParkingSpots`) to protected views.
+- **Jakarta Servlets:** Implements `Cars` (`/Cars`) and `Users` (`/Users`) servlets injecting session beans and forwarding data attributes to protected views.
+- **JSP Standard Tag Library (JSTL):** Integrated JSTL 3.0 (`c:forEach`) iterating dynamically over lists of DTOs in views.
 - **Bootstrap 5 UI:** Integrated Bootstrap 5.3.3 styling into `src/WEB-INF/tags/pageTemplate.tag`.
 - **Reusable View Components:**
   - **Navigation Bar:** `src/WEB-INF/pages/menu.jsp` (fixed-top responsive dark navbar with dynamic active page highlighting).
   - **Footer:** `src/WEB-INF/pages/footer.jsp` (consistent centered footer).
 - **Internal & Public Pages:**
   - **Cars Page:** `src/WEB-INF/pages/cars.jsp` (grid listing cars, parking spots, users, and available spot counter).
+  - **Users Page:** `src/WEB-INF/pages/users.jsp` (grid listing registered usernames and email addresses).
   - **Welcome Page:** `src/index.jsp`.
   - **About Page:** `src/about.jsp`.
 - **Container & Tooling:** Runs on Eclipse GlassFish 8, MySQL 8, and OpenJDK 21, managed via a self-bootstrapping Gradle wrapper with automated deployment, hot reload, and `.env` configuration.
@@ -105,6 +111,7 @@ Once the server is running (default port `8080` and context `/webapp`):
 | **Welcome Page** | [http://localhost:8080/webapp/index.jsp](http://localhost:8080/webapp/index.jsp) |
 | **About Page** | [http://localhost:8080/webapp/about.jsp](http://localhost:8080/webapp/about.jsp) |
 | **Cars Page (Servlet)** | [http://localhost:8080/webapp/Cars](http://localhost:8080/webapp/Cars) |
+| **Users Page (Servlet)** | [http://localhost:8080/webapp/Users](http://localhost:8080/webapp/Users) |
 | **Base URL** | [http://localhost:8080/webapp/](http://localhost:8080/webapp/) |
 | **GlassFish Admin Console** | [http://localhost:4848/](http://localhost:4848/) |
 
@@ -135,13 +142,27 @@ lab3_parkingLot/
 ├── src/
 │   ├── WEB-INF/
 │   │   ├── pages/
-│   │   │   ├── cars.jsp                      # Protected Cars view
+│   │   │   ├── cars.jsp                      # Protected Cars view (JSTL table)
+│   │   │   ├── users.jsp                     # Protected Users view (JSTL table)
 │   │   │   ├── footer.jsp                    # Footer component
 │   │   │   └── menu.jsp                      # Responsive Bootstrap navbar
 │   │   └── tags/
 │   │       └── pageTemplate.tag              # Base Bootstrap template tag
-│   ├── com/parking/parkinglot/servlets/
-│   │   └── Cars.java                         # Jakarta EE Servlet (/Cars)
+│   ├── com/parking/parkinglot/
+│   │   ├── common/
+│   │   │   ├── CarDto.java                   # Data Transfer Object for Car
+│   │   │   └── UserDto.java                  # Data Transfer Object for User
+│   │   ├── ejb/
+│   │   │   ├── CarsBean.java                 # Stateless Session Bean for Cars
+│   │   │   └── UsersBean.java                # Stateless Session Bean for Users
+│   │   ├── entities/
+│   │   │   ├── Car.java                      # JPA Entity for cars table
+│   │   │   └── User.java                     # JPA Entity for users table
+│   │   └── servlets/
+│   │       ├── Cars.java                     # Jakarta EE Servlet (/Cars)
+│   │       └── Users.java                    # Jakarta EE Servlet (/Users)
+│   ├── main/resources/META-INF/
+│   │   └── persistence.xml                   # JPA persistence unit configuration
 │   ├── about.jsp                             # About page
 │   └── index.jsp                             # Welcome page
 ├── build.gradle                              # Gradle build script with lifecycle tasks
