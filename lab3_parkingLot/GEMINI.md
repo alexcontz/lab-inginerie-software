@@ -1,4 +1,4 @@
-# Agent Guidelines & Knowledge Base (`AGENTS.md`)
+# Project Guidelines & Knowledge Base (`GEMINI.md`)
 
 This directory contains `lab3_parkingLot`, an academic Jakarta EE 11 web application running on Eclipse GlassFish 8 with Gradle, Jakarta Persistence (JPA / EclipseLink), and MySQL.
 
@@ -99,4 +99,3 @@ All commands should be executed from the project root (`lab3_parkingLot/`):
 - **Maintain IDE Portability:** Keep shared IntelliJ run configurations (`.idea/runConfigurations/*.xml`) checked into version control using `$PROJECT_DIR$`.
 - **Keep `.gitignore` updated:** Ensure `.env`, personal workspace state (`workspace.xml`, `.gradle/`, `build/`, `out/`) are never committed, while `.env.template` is tracked.
 - **Do not commit without explicit user instruction:** Never create commits unless specifically requested by the user.
-- **Synchronize Agent Knowledge Files:** `AGENTS.md` and `GEMINI.md` must have the exact same content after every edit (raw copy via `cp AGENTS.md GEMINI.md` or Windows `robocopy` equivalent).

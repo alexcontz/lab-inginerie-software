@@ -18,7 +18,7 @@ Because each laboratory assignment may have different technical requirements, ru
 ```
 .
 ├── README.md                  # Repository overview and structure (this file)
-├── AGENTS.md / GEMINI.md      # Global repository guidelines
+├── GEMINI.md                  # Global repository guidelines
 └── lab*_...                   # Individual laboratory projects
 ```
 
