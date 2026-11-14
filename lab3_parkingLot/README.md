@@ -1,14 +1,19 @@
-# Parking Lot 2 Web Application (`lab3_parkingLot`)
+# Parking Lot Web Application (`lab3_parkingLot`)
 
 > [!NOTE]
 > This repository is made for school (Software Engineering laboratory / academic coursework).
 
-A Jakarta EE 11 web application running on Eclipse GlassFish 8, introducing Jakarta Servlets, Bootstrap 5 UI integration, and modular view components.
+A Jakarta EE 11 web application running on Eclipse GlassFish 8, introducing Jakarta Servlets, Bootstrap 5 UI integration, Jakarta Persistence (JPA / EclipseLink), and MySQL database connectivity.
 
 ---
 
 ## ✨ Features
 
+- **Jakarta Persistence (JPA) & MySQL:**
+  - **Entity Model:** `User` (`com.parking.parkinglot.entities.User`) and `Car` (`com.parking.parkinglot.entities.Car`).
+  - **Relational Mapping:** `@OneToMany` bidirectional association (`User.cars` <-> `Car.owner` via `owner_id` foreign key).
+  - **Auto Schema Generation:** Configured in `persistence.xml` with `jakarta.persistence.schema-generation.database.action` = `create-or-extend-tables`, creating physical tables (`users`, `cars`) upon application deployment.
+  - **Connection Pooling & JNDI:** GlassFish JDBC connection pool `ParkingLotConnectionPool` connecting to MySQL database `ParkingLot` with user `ParkingLotUser`, exposed via JNDI resource `jdbc/ParkingLotResource`.
 - **Jakarta Servlets:** Implements the `Cars` servlet (`@WebServlet(name = "Cars", value = "/Cars")`) forwarding data attributes (e.g. `numberOfFreeParkingSpots`) to protected views.
 - **Bootstrap 5 UI:** Integrated Bootstrap 5.3.3 styling into `src/WEB-INF/tags/pageTemplate.tag`.
 - **Reusable View Components:**
@@ -18,7 +23,7 @@ A Jakarta EE 11 web application running on Eclipse GlassFish 8, introducing Jaka
   - **Cars Page:** `src/WEB-INF/pages/cars.jsp` (grid listing cars, parking spots, users, and available spot counter).
   - **Welcome Page:** `src/index.jsp`.
   - **About Page:** `src/about.jsp`.
-- **Container & Tooling:** Runs on Eclipse GlassFish 8 and OpenJDK 21, managed via a Gradle wrapper with automated deployment, hot reload, and `.env` configuration.
+- **Container & Tooling:** Runs on Eclipse GlassFish 8, MySQL 8, and OpenJDK 21, managed via a self-bootstrapping Gradle wrapper with automated deployment, hot reload, and `.env` configuration.
 
 ---
 

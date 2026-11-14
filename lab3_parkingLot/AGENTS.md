@@ -1,6 +1,6 @@
 # Agent Guidelines & Knowledge Base (`AGENTS.md`)
 
-This repository contains `template_web_project`, a boilerplate Jakarta EE 11 web application running on Eclipse GlassFish 8 with Gradle.
+This directory contains `lab3_parkingLot`, an academic Jakarta EE 11 web application running on Eclipse GlassFish 8 with Gradle, Jakarta Persistence (JPA / EclipseLink), and MySQL.
 
 > [!NOTE]
 > This repository is created for school (academic software engineering laboratory coursework).
@@ -55,7 +55,7 @@ System and user-specific configurations are mapped via `.env` (derived from `.en
 
 ## 🚀 Key Tasks & Build Commands
 
-All commands should be executed from the project root (`template_web_project/`):
+All commands should be executed from the project root (`lab3_parkingLot/`):
 
 | Task | Command | Description |
 | :--- | :--- | :--- |
@@ -71,10 +71,22 @@ All commands should be executed from the project root (`template_web_project/`):
 
 1. **Jakarta EE 11 API:**
    - Provided via `compileOnly 'jakarta.platform:jakarta.jakartaee-api:11.0.0'` in `build.gradle` (GlassFish provides the runtime implementation).
-2. **Web Resources:**
-   - JSP and web files reside directly under `src/` (e.g. `src/index.jsp`) and are packaged at the root of the WAR archive.
-3. **Java Sources (Optional):**
-   - Java classes can be placed in `src/` (configured in `sourceSets.main.java.srcDirs = ['src']`).
+2. **Jakarta Persistence (JPA) & MySQL:**
+   - **Entities (`src/com/parking/parkinglot/entities/`):**
+     - `User`: Mapped to `users` table (`@Table(name = "users")`), with fields `id` (PK, auto-increment), `username` (unique), `email` (unique), `password`, and `@OneToMany` relationship to `Car`.
+     - `Car`: Mapped to `cars` table (`@Table(name = "cars")`), with fields `id` (PK, auto-increment), `licensePlate` (`license_plate`, unique), `parkingSpot` (`parking_spot`, unique), and `@ManyToOne` relationship to `User` (`owner_id` FK).
+   - **Configuration (`src/main/resources/META-INF/persistence.xml`):**
+     - Persistence unit `default` with `transaction-type="JTA"`.
+     - JTA data source: `jdbc/ParkingLotResource`.
+     - Schema generation action: `create-or-extend-tables`.
+   - **Database & JDBC Pool:**
+     - Database: `ParkingLot` in MySQL (port 3306).
+     - Credentials: `ParkingLotUser` / `ParkingLotPassword`.
+     - Driver: MySQL Connector/J (`lib/mysql-connector-j-8.0.31.jar`), placed in `${GLASSFISH_DOMAINS_DIR}/${GLASSFISH_DOMAIN}/lib/`.
+     - Pool name: `ParkingLotConnectionPool` (`javax.sql.XADataSource` -> `com.mysql.cj.jdbc.MysqlDataSource`).
+     - JNDI Resource: `jdbc/ParkingLotResource`.
+3. **Web Resources:**
+   - JSP and web files reside under `src/` (e.g. `src/index.jsp`, `src/about.jsp`, `src/WEB-INF/pages/`) and are packaged at the root of the WAR archive.
 4. **Context Path:**
    - Defined by the war archive name: `<APP_NAME>.war` -> `/<APP_NAME>`.
    - Base endpoint URL: `http://<HTTP_HOST>:<HTTP_PORT>/<APP_CONTEXT>/index.jsp`.

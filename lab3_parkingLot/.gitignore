@@ -16,6 +16,7 @@ generated/
 *.class
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
+!lib/mysql-connector-j-8.0.31.jar
 *.war
 *.ear
 *.nar

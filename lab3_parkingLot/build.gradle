@@ -118,7 +118,7 @@ war {
     archiveFileName = "${appName}.war"
     // Serve web resources (such as index.jsp) directly from src/
     webAppDirectory.set(file('src'))
-    exclude '**/*.java'
+    exclude '**/*.java', 'com/**', 'main/**'
 }
 
 tasks.named('wrapper') {
@@ -165,10 +165,45 @@ tasks.register('runServer', Exec) {
         """
         new ProcessBuilder('bash', '-c', stopServerScript).inheritIO().start().waitFor()
 
-        // 2. Ensure autodeploy directory exists
+        // 2. Ensure domain lib directory has MySQL connector JAR
+        def gfDomainLib = file("${glassfishDomainsDir}/${glassfishDomain}/lib")
+        def mysqlJar = file('lib/mysql-connector-j-8.0.31.jar')
+        if (mysqlJar.exists() && gfDomainLib.exists()) {
+            copy {
+                from mysqlJar
+                into gfDomainLib
+            }
+        }
+
+        // 3. Ensure GlassFish domain.xml has ParkingLot JDBC pool & resource configured
+        def domainXmlFile = file("${glassfishDomainsDir}/${glassfishDomain}/config/domain.xml")
+        if (domainXmlFile.exists()) {
+            def content = domainXmlFile.getText('UTF-8')
+            if (!content.contains('ParkingLotConnectionPool')) {
+                def poolXml = '''    <jdbc-resource pool-name="ParkingLotConnectionPool" jndi-name="jdbc/ParkingLotResource"/>
+    <jdbc-connection-pool is-isolation-level-guaranteed="false" is-connection-validation-required="true" connection-validation-method="auto-commit" datasource-classname="com.mysql.cj.jdbc.MysqlDataSource" name="ParkingLotConnectionPool" res-type="javax.sql.XADataSource">
+      <property name="databaseName" value="ParkingLot"/>
+      <property name="user" value="ParkingLotUser"/>
+      <property name="password" value="ParkingLotPassword"/>
+      <property name="serverName" value="localhost"/>
+      <property name="portNumber" value="3306"/>
+      <property name="useSSL" value="false"/>
+      <property name="allowPublicKeyRetrieval" value="true"/>
+    </jdbc-connection-pool>
+  </resources>'''
+                content = content.replace('</resources>', poolXml)
+                if (content.contains('<application-ref ref="webapp" virtual-servers="server"/>') && !content.contains('<resource-ref ref="jdbc/ParkingLotResource"/>')) {
+                    content = content.replace('</server>', '      <resource-ref ref="jdbc/ParkingLotResource"/>\n    </server>')
+                }
+                domainXmlFile.setText(content, 'UTF-8')
+                logger.lifecycle("ℹ️  Auto-configured ParkingLotConnectionPool & jdbc/ParkingLotResource in domain.xml")
+            }
+        }
+
+        // 4. Ensure autodeploy directory exists
         file(glassfishAutodeployDir).mkdirs()
 
-        // 3. Deploy the war archive
+        // 5. Deploy the war archive
         copy {
             from tasks.named('war')
             into glassfishAutodeployDir
