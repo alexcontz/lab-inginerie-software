@@ -110,6 +110,20 @@ Once the server is running (default port `8080` and context `/webapp`):
 
 ---
 
+## 📋 Intended Notices vs. Real Errors
+
+To clearly separate harmless coursework notices from genuine failures:
+
+| Log Notice | Source | Classification | Meaning & Action |
+| :--- | :--- | :--- | :--- |
+| `java.sql.SQLException: Duplicate foreign key constraint name 'FK_cars_owner_id'` | EclipseLink / MySQL | **Intended (Harmless)** | Per Lab 5, `create-or-extend-tables` checks existing constraints on startup. MySQL rejects adding duplicate constraint names, and EclipseLink continues deploying normally. Safe to ignore. |
+| `RAR8068: Using default datasource: __ds_jdbc_ra for pool` | GlassFish | **Intended (Harmless)** | GlassFish internal resource adapter used for custom JDBC connection pools. |
+| `Connection refused: ...:3306` | MySQL | 🚨 **Real Error** | MySQL database is stopped. Run `sudo service mysql start`. |
+| `Access denied for user 'ParkingLotUser'` | MySQL | 🚨 **Real Error** | User password or schema privilege issue in MySQL. |
+| `Port 8080/4848 already in use` | GlassFish / OS | 🚨 **Real Error** | Conflicting background process blocking ports. |
+
+---
+
 ## 📁 Project Structure
 
 ```

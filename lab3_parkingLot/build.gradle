@@ -209,15 +209,44 @@ tasks.register('runServer', Exec) {
             into glassfishAutodeployDir
         }
 
-        // Print connection information (Open on: http://localhost:8080/webapp/index.jsp)
+        // 6. Check MySQL connectivity (port 3306)
+        def mysqlReachable = false
+        try {
+            def socket = new Socket()
+            socket.connect(new InetSocketAddress('127.0.0.1', 3306), 400)
+            socket.close()
+            mysqlReachable = true
+        } catch (Exception ignored) {
+            mysqlReachable = false
+        }
+
+        // Print connection information and intended vs unintended notices
         println ""
-        println "========================================================="
-        println "🚀 Starting GlassFish Server..."
+        println "================================================================================"
+        println "🚀 GlassFish Server Starting..."
         println "🔗 WebApp (JSP):  http://${httpHost}:${httpPort}${appContext}/index.jsp"
+        println "🔗 Cars Servlet:  http://${httpHost}:${httpPort}${appContext}/Cars"
         println "🔗 Base URL:      http://${httpHost}:${httpPort}${appContext}/"
         println "🔗 Admin Console: http://${httpHost}:${adminPort}/"
         println "📁 Deploy Dir:    ${glassfishAutodeployDir}"
-        println "========================================================="
+        if (mysqlReachable) {
+            println "🟢 MySQL Service: Active & Reachable on port 3306"
+        } else {
+            println "⚠️  MySQL Service: NOT detected on port 3306! (Start with: sudo service mysql start)"
+        }
+        println "--------------------------------------------------------------------------------"
+        println "📋 INTENDED NOTICES (Safe & expected per Lab 5 specification):"
+        println "   ✔ [EclipseLink-4002] Duplicate foreign key constraint 'FK_cars_owner_id'"
+        println "     -> Expected: 'create-or-extend-tables' checks existing MySQL constraints."
+        println "   ✔ [RAR8068] Using default datasource: __ds_jdbc_ra for pool"
+        println "     -> Expected: GlassFish internal resource adapter for JDBC pools."
+        println ""
+        println "🚨 UNINTENDED ERRORS (Action required if encountered in server log):"
+        println "   ✘ Connection refused to 3306      -> MySQL is stopped. Run: sudo service mysql start"
+        println "   ✘ Access denied for ParkingLotUser -> Bad MySQL credentials or permissions."
+        println "   ✘ ClassNotFoundException          -> MySQL connector JAR missing from domain/lib."
+        println "   ✘ Port 8080/4848 already in use   -> Port collision with another application."
+        println "================================================================================"
         println ""
     }
 
@@ -276,15 +305,27 @@ tasks.register('hotReload', Copy) {
     }
 
     doLast {
-        // Print connection information (Open on: http://localhost:8080/webapp/index.jsp)
+        def serverRunning = false
+        try {
+            def proc = new ProcessBuilder('pgrep', '-f', '[G]lassFishMain').start()
+            serverRunning = (proc.waitFor() == 0)
+        } catch (Exception ignored) {
+            serverRunning = false
+        }
+
         println ""
-        println "========================================================="
-        println "⚡ Hot Reload Complete!"
-        println "🔗 WebApp (JSP):  http://${httpHost}:${httpPort}${appContext}/index.jsp"
-        println "🔗 Base URL:      http://${httpHost}:${httpPort}${appContext}/"
-        println "🔗 Admin Console: http://${httpHost}:${adminPort}/"
-        println "📁 Deploy Dir:    ${glassfishAutodeployDir}"
-        println "========================================================="
+        println "================================================================================"
+        if (serverRunning) {
+            println "⚡ Hot Reload Complete! (GlassFish is running and picking up updated WAR)"
+            println "🔗 WebApp (JSP):  http://${httpHost}:${httpPort}${appContext}/index.jsp"
+            println "🔗 Cars Servlet:  http://${httpHost}:${httpPort}${appContext}/Cars"
+            println "🔗 Base URL:      http://${httpHost}:${httpPort}${appContext}/"
+            println "ℹ️  Note: If EclipseLink re-initializes, '[EclipseLink-4002] Duplicate foreign key' is intended."
+        } else {
+            println "⚡ WAR updated in ${glassfishAutodeployDir}"
+            println "ℹ️  GlassFish is not currently running. Changes will take effect on next 'Run Server'."
+        }
+        println "================================================================================"
         println ""
     }
 }
