@@ -19,9 +19,10 @@ Because each laboratory assignment may have different technical requirements, ru
 .
 ├── README.md                  # Repository overview and structure (this file)
 ├── GEMINI.md                  # Global repository guidelines
-└── lab*_...                   # Individual laboratory projects
+├── scoala/                    # School management project
+└── parkingLot/                # Parking lot web application project
 ```
 
 ### Projects
 
-- **`lab*_...`:** Individual laboratory projects. Each project is self-contained with its own project-specific `README.md`, environment requirements, and build settings.
+- **`scoala`, `parkingLot`:** Individual laboratory projects. Each project is self-contained with its own project-specific `README.md`, environment requirements, and build settings.

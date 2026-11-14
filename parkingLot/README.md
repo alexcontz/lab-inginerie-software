@@ -1,4 +1,4 @@
-# Parking Lot Web Application (`lab3_parkingLot`)
+# Parking Lot Web Application (`parkingLot`)
 
 > [!NOTE]
 > This repository is made for school (Software Engineering laboratory / academic coursework).
@@ -69,7 +69,7 @@ System and developer-specific configurations are handled through `.env` (derived
 
 ## 💻 Working with IntelliJ IDEA on the Host
 
-1. **Open Project:** In IntelliJ IDEA on Windows, open `\\wsl.localhost\<distro>\path\to\lab3_parkingLot`.
+1. **Open Project:** In IntelliJ IDEA on Windows, open `\\wsl.localhost\<distro>\path\to\parkingLot`.
 2. **Gradle & JDK Sync:** Ensure Gradle JVM is set to OpenJDK 21 from WSL.
 3. **Run Configurations:** Shared run configurations in `.idea/runConfigurations/`:
    - **`Run Server`**: Cleans up existing instances, builds the WAR, deploys to GlassFish, and starts in foreground.
@@ -134,7 +134,7 @@ To clearly separate harmless coursework notices from genuine failures:
 ## 📁 Project Structure
 
 ```
-lab3_parkingLot/
+parkingLot/
 ├── .env.template                             # Tracked environment variable defaults
 ├── .env                                      # Dev/user-specific settings (gitignored)
 ├── .idea/                                    # IntelliJ project and run configurations

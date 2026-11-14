@@ -1,6 +1,6 @@
 # Project Guidelines & Knowledge Base (`GEMINI.md`)
 
-This directory contains `lab3_parkingLot`, an academic Jakarta EE 11 web application running on Eclipse GlassFish 8 with Gradle, Jakarta Persistence (JPA / EclipseLink), and MySQL.
+This directory contains `parkingLot`, an academic Jakarta EE 11 web application running on Eclipse GlassFish 8 with Gradle, Jakarta Persistence (JPA / EclipseLink), and MySQL.
 
 > [!NOTE]
 > This repository is created for school (academic software engineering laboratory coursework).
@@ -55,7 +55,7 @@ System and user-specific configurations are mapped via `.env` (derived from `.en
 
 ## 🚀 Key Tasks & Build Commands
 
-All commands should be executed from the project root (`lab3_parkingLot/`):
+All commands should be executed from the project root (`parkingLot/`):
 
 | Task | Command | Description |
 | :--- | :--- | :--- |
