@@ -68,6 +68,7 @@ System and developer-specific configurations are handled through `.env` (derived
 3. **Run Configurations:** Shared run configurations in `.idea/runConfigurations/`:
    - **`Run Server`**: Cleans up existing instances, builds the WAR, deploys to GlassFish, and starts in foreground.
    - **`Hot Reload`**: Recompiles and updates the deployed WAR on the running server without restarting.
+   - **`Gradle Build`**: Runs full Gradle `build` task (compilation, resources, tests, WAR assembly).
 
 ---
 
