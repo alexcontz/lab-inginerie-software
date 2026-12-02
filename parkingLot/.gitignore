@@ -31,18 +31,11 @@ replay_pid*
 *.tmp
 *.temp
 
+# Zed workspace
+.zed/
+
 # IntelliJ IDEA workspace & user-specific settings
-.idea/workspace.xml
-.idea/tasks.xml
-.idea/usage.statistics.xml
-.idea/shelf/
-.idea/dataSources/
-.idea/dataSources.local.xml
-.idea/httpRequests/
-.idea/queries/
-.idea/caches/
-*.iws
-*.iml
+.idea/
 
 # Track shared IntelliJ run configurations
 !.idea/runConfigurations/

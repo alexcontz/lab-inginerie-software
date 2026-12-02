@@ -10,36 +10,34 @@ A Jakarta EE 11 web application running on Eclipse GlassFish 8, introducing Jaka
 ## ✨ Features
 
 - **Enterprise Jakarta Beans (EJB) & Business Logic:**
-  - **Stateless Session Beans:** `CarsBean` and `UsersBean` annotated with `@Stateless` encapsulating database query logic via `EntityManager`.
-  - **Data Transfer Objects (DTO):** `CarDto` and `UserDto` decoupling presentation from persistent entities.
-  - **Contexts and Dependency Injection (CDI):** Servlets link directly to EJBs using `@Inject`.
+    - **Stateless Session Beans:** `CarsBean` and `UsersBean` annotated with `@Stateless` encapsulating database query logic via `EntityManager`.
+    - **Data Transfer Objects (DTO):** `CarDto` and `UserDto` decoupling presentation from persistent entities.
+    - **Contexts and Dependency Injection (CDI):** Servlets link directly to EJBs using `@Inject`.
 - **Jakarta Persistence (JPA) & MySQL:**
-  - **Entity Model:** `User` (`com.parking.parkinglot.entities.User`) and `Car` (`com.parking.parkinglot.entities.Car`).
-  - **Relational Mapping:** `@OneToMany` bidirectional association (`User.cars` <-> `Car.owner` via `owner_id` foreign key).
-  - **Auto Schema Generation:** Configured in `persistence.xml` with `jakarta.persistence.schema-generation.database.action` = `create-or-extend-tables`, creating physical tables (`users`, `cars`) upon application deployment.
-  - **Connection Pooling & JNDI:** GlassFish JDBC connection pool `ParkingLotConnectionPool` connecting to MySQL database `ParkingLot` with user `ParkingLotUser`, exposed via JNDI resource `jdbc/ParkingLotResource`.
+    - **Entity Model:** `User` (`com.parking.parkinglot.entities.User`) and `Car` (`com.parking.parkinglot.entities.Car`).
+    - **Relational Mapping:** `@OneToMany` bidirectional association (`User.cars` <-> `Car.owner` via `owner_id` foreign key).
+    - **Auto Schema Generation:** Configured in `persistence.xml` with `jakarta.persistence.schema-generation.database.action` = `create-or-extend-tables`, creating physical tables (`users`, `cars`) upon application deployment.
+    - **Connection Pooling & JNDI:** GlassFish JDBC connection pool `ParkingLotConnectionPool` connecting to MySQL database `ParkingLot` with user `ParkingLotUser`, exposed via JNDI resource `jdbc/ParkingLotResource`.
 - **Jakarta Servlets:** Implements `Cars` (`/Cars`) and `Users` (`/Users`) servlets injecting session beans and forwarding data attributes to protected views.
 - **JSP Standard Tag Library (JSTL):** Integrated JSTL 3.0 (`c:forEach`) iterating dynamically over lists of DTOs in views.
 - **Bootstrap 5 UI:** Integrated Bootstrap 5.3.3 styling into `src/WEB-INF/tags/pageTemplate.tag`.
 - **Reusable View Components:**
-  - **Navigation Bar:** `src/WEB-INF/pages/menu.jsp` (fixed-top responsive dark navbar with dynamic active page highlighting).
-  - **Footer:** `src/WEB-INF/pages/footer.jsp` (consistent centered footer).
+    - **Navigation Bar:** `src/WEB-INF/pages/menu.jsp` (fixed-top responsive dark navbar with dynamic active page highlighting).
+    - **Footer:** `src/WEB-INF/pages/footer.jsp` (consistent centered footer).
 - **Internal & Public Pages:**
-  - **Cars Page:** `src/WEB-INF/pages/cars.jsp` (grid listing cars, parking spots, users, and available spot counter).
-  - **Users Page:** `src/WEB-INF/pages/users.jsp` (grid listing registered usernames and email addresses).
-  - **Welcome Page:** `src/index.jsp`.
-  - **About Page:** `src/about.jsp`.
+    - **Cars Page:** `src/WEB-INF/pages/cars.jsp` (grid listing cars, parking spots, users, and available spot counter).
+    - **Users Page:** `src/WEB-INF/pages/users.jsp` (grid listing registered usernames and email addresses).
+    - **Welcome Page:** `src/index.jsp`.
+    - **About Page:** `src/about.jsp`.
 - **Container & Tooling:** Runs on Eclipse GlassFish 8, MySQL 8, and OpenJDK 21, managed via a self-bootstrapping Gradle wrapper with automated deployment, hot reload, and `.env` configuration.
 
 ---
 
 ## 🛠️ Environment & Prerequisites
 
-Configured for **WSL2 (Windows Subsystem for Linux 2)** with **IntelliJ IDEA on the host OS (Windows)**:
-
-- **Operating Environment:** WSL2 Linux (Debian/Ubuntu)
+- **Operating Environment:** Standard Linux environment (or OS compatible with JDK 21).
 - **Java:** OpenJDK 21
-- **Application Server:** Eclipse GlassFish 8 (default at `/opt/glassfish8`)
+- **Application Server:** Eclipse GlassFish 8 (must be installed manually or provided via deployment mechanism)
 - **Build Tool:** Gradle (wrapper `./gradlew` included)
 - **Host IDE Support:** IntelliJ IDEA running on host OS accessing the WSL2 filesystem (`\\wsl.localhost\...`).
 
@@ -49,32 +47,21 @@ Configured for **WSL2 (Windows Subsystem for Linux 2)** with **IntelliJ IDEA on 
 
 System and developer-specific configurations are handled through `.env` (derived from `.env.template`):
 
-| Variable | Default Value | Description |
-| :--- | :--- | :--- |
-| `APP_NAME` | `webapp` | WAR archive name and default context path. |
-| `APP_CONTEXT_PATH` | `/webapp` | Base web context path. |
-| `HTTP_HOST` | `localhost` | Host where server is reachable. |
-| `HTTP_PORT` | `8080` | GlassFish HTTP listener port. |
-| `ADMIN_PORT` | `4848` | GlassFish admin console port. |
-| `GLASSFISH_HOME` | `/opt/glassfish8` | Eclipse GlassFish installation root. |
-| `GLASSFISH_DOMAIN` | `domain1` | Target GlassFish domain name. |
-| `GLASSFISH_DOMAINS_DIR` | `/opt/glassfish8/glassfish/domains` | Custom domains directory. |
-| `GLASSFISH_AUTODEPLOY_DIR` | `/opt/glassfish8/glassfish/domains/domain1/autodeploy` | Custom autodeploy directory. |
-| `GLASSFISH_ASADMIN` | `/opt/glassfish8/glassfish/bin/asadmin` | Path to `asadmin` binary CLI. |
-| `GLASSFISH_ADMIN_USER` | `admin` | GlassFish admin username. |
-| `GLASSFISH_ADMIN_PASSWORD` | *(blank)* | GlassFish admin password. |
-| `JAVA_HOME` | `/usr/lib/jvm/java-21-openjdk-amd64` | OpenJDK 21 installation path. |
-
----
-
-## 💻 Working with IntelliJ IDEA on the Host
-
-1. **Open Project:** In IntelliJ IDEA on Windows, open `\\wsl.localhost\<distro>\path\to\parkingLot`.
-2. **Gradle & JDK Sync:** Ensure Gradle JVM is set to OpenJDK 21 from WSL.
-3. **Run Configurations:** Shared run configurations in `.idea/runConfigurations/`:
-   - **`Run Server`**: Cleans up existing instances, builds the WAR, deploys to GlassFish, and starts in foreground.
-   - **`Hot Reload`**: Recompiles and updates the deployed WAR on the running server without restarting.
-   - **`Gradle Build`**: Runs full Gradle `build` task (compilation, resources, tests, WAR assembly).
+| Variable                   | Default Value                                          | Description                                |
+| :------------------------- | :----------------------------------------------------- | :----------------------------------------- |
+| `APP_NAME`                 | `webapp`                                               | WAR archive name and default context path. |
+| `APP_CONTEXT_PATH`         | `/webapp`                                              | Base web context path.                     |
+| `HTTP_HOST`                | `localhost`                                            | Host where server is reachable.            |
+| `HTTP_PORT`                | `8080`                                                 | GlassFish HTTP listener port.              |
+| `ADMIN_PORT`               | `4848`                                                 | GlassFish admin console port.              |
+| `GLASSFISH_HOME`           | `/opt/glassfish8`                                      | Eclipse GlassFish installation root.       |
+| `GLASSFISH_DOMAIN`         | `domain1`                                              | Target GlassFish domain name.              |
+| `GLASSFISH_DOMAINS_DIR`    | `/opt/glassfish8/glassfish/domains`                    | Custom domains directory.                  |
+| `GLASSFISH_AUTODEPLOY_DIR` | `/opt/glassfish8/glassfish/domains/domain1/autodeploy` | Custom autodeploy directory.               |
+| `GLASSFISH_ASADMIN`        | `/opt/glassfish8/glassfish/bin/asadmin`                | Path to `asadmin` binary CLI.              |
+| `GLASSFISH_ADMIN_USER`     | `admin`                                                | GlassFish admin username.                  |
+| `GLASSFISH_ADMIN_PASSWORD` | _(blank)_                                              | GlassFish admin password.                  |
+| `JAVA_HOME`                | `/usr/lib/jvm/java-21-openjdk-amd64`                   | OpenJDK 21 installation path.              |
 
 ---
 
@@ -83,21 +70,27 @@ System and developer-specific configurations are handled through `.env` (derived
 Run commands from the project root using the Gradle wrapper:
 
 ### 1. Build the WAR
+
 ```bash
 ./gradle/wrapper/gradlew war
 ```
+
 Outputs the archive to `out/libs/<APP_NAME>.war`.
 
 ### 2. Start the GlassFish Server
+
 ```bash
 ./gradle/wrapper/gradlew runServer
 ```
+
 Builds, deploys to GlassFish `autodeploy`, and runs the server in foreground mode.
 
 ### 3. Hot Reload
+
 ```bash
 ./gradle/wrapper/gradlew hotReload
 ```
+
 Rebuilds and redeploys changes without restarting the server.
 
 ---
@@ -106,14 +99,14 @@ Rebuilds and redeploys changes without restarting the server.
 
 Once the server is running (default port `8080` and context `/webapp`):
 
-| Description | URL |
-| :--- | :--- |
-| **Welcome Page** | [http://localhost:8080/webapp/index.jsp](http://localhost:8080/webapp/index.jsp) |
-| **About Page** | [http://localhost:8080/webapp/about.jsp](http://localhost:8080/webapp/about.jsp) |
-| **Cars Page (Servlet)** | [http://localhost:8080/webapp/Cars](http://localhost:8080/webapp/Cars) |
-| **Users Page (Servlet)** | [http://localhost:8080/webapp/Users](http://localhost:8080/webapp/Users) |
-| **Base URL** | [http://localhost:8080/webapp/](http://localhost:8080/webapp/) |
-| **GlassFish Admin Console** | [http://localhost:4848/](http://localhost:4848/) |
+| Description                 | URL                                                                              |
+| :-------------------------- | :------------------------------------------------------------------------------- |
+| **Welcome Page**            | [http://localhost:8080/webapp/index.jsp](http://localhost:8080/webapp/index.jsp) |
+| **About Page**              | [http://localhost:8080/webapp/about.jsp](http://localhost:8080/webapp/about.jsp) |
+| **Cars Page (Servlet)**     | [http://localhost:8080/webapp/Cars](http://localhost:8080/webapp/Cars)           |
+| **Users Page (Servlet)**    | [http://localhost:8080/webapp/Users](http://localhost:8080/webapp/Users)         |
+| **Base URL**                | [http://localhost:8080/webapp/](http://localhost:8080/webapp/)                   |
+| **GlassFish Admin Console** | [http://localhost:4848/](http://localhost:4848/)                                 |
 
 ---
 
@@ -121,13 +114,13 @@ Once the server is running (default port `8080` and context `/webapp`):
 
 To clearly separate harmless coursework notices from genuine failures:
 
-| Log Notice | Source | Classification | Meaning & Action |
-| :--- | :--- | :--- | :--- |
+| Log Notice                                                                        | Source              | Classification          | Meaning & Action                                                                                                                                                                            |
+| :-------------------------------------------------------------------------------- | :------------------ | :---------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `java.sql.SQLException: Duplicate foreign key constraint name 'FK_cars_owner_id'` | EclipseLink / MySQL | **Intended (Harmless)** | Per Lab 5, `create-or-extend-tables` checks existing constraints on startup. MySQL rejects adding duplicate constraint names, and EclipseLink continues deploying normally. Safe to ignore. |
-| `RAR8068: Using default datasource: __ds_jdbc_ra for pool` | GlassFish | **Intended (Harmless)** | GlassFish internal resource adapter used for custom JDBC connection pools. |
-| `Connection refused: ...:3306` | MySQL | 🚨 **Real Error** | MySQL database is stopped. Run `sudo service mysql start`. |
-| `Access denied for user 'ParkingLotUser'` | MySQL | 🚨 **Real Error** | User password or schema privilege issue in MySQL. |
-| `Port 8080/4848 already in use` | GlassFish / OS | 🚨 **Real Error** | Conflicting background process blocking ports. |
+| `RAR8068: Using default datasource: __ds_jdbc_ra for pool`                        | GlassFish           | **Intended (Harmless)** | GlassFish internal resource adapter used for custom JDBC connection pools.                                                                                                                  |
+| `Connection refused: ...:3306`                                                    | MySQL               | 🚨 **Real Error**       | MySQL database is stopped. Run `sudo service mysql start`.                                                                                                                                  |
+| `Access denied for user 'ParkingLotUser'`                                         | MySQL               | 🚨 **Real Error**       | User password or schema privilege issue in MySQL.                                                                                                                                           |
+| `Port 8080/4848 already in use`                                                   | GlassFish / OS      | 🚨 **Real Error**       | Conflicting background process blocking ports.                                                                                                                                              |
 
 ---
 
@@ -137,8 +130,7 @@ To clearly separate harmless coursework notices from genuine failures:
 parkingLot/
 ├── .env.template                             # Tracked environment variable defaults
 ├── .env                                      # Dev/user-specific settings (gitignored)
-├── .idea/                                    # IntelliJ project and run configurations
-├── gradle/wrapper/                           # Gradle wrapper files
+└── gradle/wrapper/                           # Gradle wrapper files
 ├── src/
 │   ├── WEB-INF/
 │   │   ├── pages/
