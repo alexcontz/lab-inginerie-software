@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "users")
@@ -14,14 +16,15 @@ public class User implements Serializable {
     private Long id;
 
     @Basic
-    @Column(name = "username", unique = true, nullable = false, length = 100)
+    @Column(unique = true, nullable = false, length = 100)
     private String username;
 
-    @Basic
-    @Column(name = "email", unique = true, nullable = false, length = 100)
+    @Email
+    @Column(unique = true, nullable = false, length = 100)
     private String email;
 
     @Basic
+    @Size(max = 255)
     @Column(name = "password", length = 255)
     private String password;
 

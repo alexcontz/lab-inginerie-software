@@ -33,6 +33,9 @@ replay_pid*
 
 # Zed workspace
 .zed/
+!.zed/
+.zed/*
+!.zed/tasks.json
 
 # IntelliJ IDEA workspace & user-specific settings
 .idea/

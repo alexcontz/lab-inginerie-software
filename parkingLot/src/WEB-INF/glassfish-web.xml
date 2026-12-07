@@ -17,4 +17,12 @@
         <role-name>WRITE_USERS</role-name>
         <group-name>WRITE_USERS</group-name>
     </security-role-mapping>
+    <security-role-mapping>
+        <role-name>INVOICING</role-name>
+        <group-name>INVOICING</group-name>
+    </security-role-mapping>
+    <session-config>
+        <session-manager persistence-type="memory"/>
+    </session-config>
+    <keep-state>true</keep-state>
 </glassfish-web-app>

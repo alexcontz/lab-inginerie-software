@@ -5,12 +5,18 @@ public class CarDto {
     private String licensePlate;
     private String parkingSpot;
     private String ownerName;
+    private boolean photoAvailable;
 
     public CarDto(Long id, String licensePlate, String parkingSpot, String ownerName) {
+        this(id, licensePlate, parkingSpot, ownerName, false);
+    }
+
+    public CarDto(Long id, String licensePlate, String parkingSpot, String ownerName, boolean photoAvailable) {
         this.id = id;
         this.licensePlate = licensePlate;
         this.parkingSpot = parkingSpot;
         this.ownerName = ownerName;
+        this.photoAvailable = photoAvailable;
     }
 
     public Long getId() {
@@ -27,5 +33,9 @@ public class CarDto {
 
     public String getOwnerName() {
         return ownerName;
+    }
+
+    public boolean isPhotoAvailable() {
+        return photoAvailable;
     }
 }

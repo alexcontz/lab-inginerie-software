@@ -3,15 +3,6 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
-    <login-config>
-        <auth-method>FORM</auth-method>
-        <realm-name>jdbcRealmParkingLot</realm-name>
-        <form-login-config>
-            <form-login-page>/Login</form-login-page>
-            <form-error-page>/Login</form-error-page>
-        </form-login-config>
-    </login-config>
-
     <security-role>
         <role-name>READ_CARS</role-name>
     </security-role>
@@ -23,5 +14,8 @@
     </security-role>
     <security-role>
         <role-name>WRITE_USERS</role-name>
+    </security-role>
+    <security-role>
+        <role-name>INVOICING</role-name>
     </security-role>
 </web-app>

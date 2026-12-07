@@ -7,7 +7,9 @@
         <jta-data-source>jdbc/ParkingLotResource</jta-data-source>
         <class>com.parking.parkinglot.entities.User</class>
         <class>com.parking.parkinglot.entities.Car</class>
+        <class>com.parking.parkinglot.entities.CarPhoto</class>
         <class>com.parking.parkinglot.entities.UserGroup</class>
+        <class>com.parking.parkinglot.entities.RememberMeToken</class>
         <properties>
             <!--
               Per Lab 5 (Section 3.2, Step 5), 'create-or-extend-tables' is non-standard DDL.

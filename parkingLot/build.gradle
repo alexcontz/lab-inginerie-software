@@ -181,6 +181,12 @@ tasks.register('runServer', Exec) {
         if (domainXmlFile.exists()) {
             def content = domainXmlFile.getText('UTF-8')
             def modified = false
+            def weldSerializationOption = '-Dorg.jboss.weld.serialization.beanIdentifierIndexOptimization=false'
+            if (!content.contains(weldSerializationOption) && content.contains('</java-config>')) {
+                content = content.replace('</java-config>', "      <jvm-options>${weldSerializationOption}</jvm-options>\n    </java-config>")
+                modified = true
+                logger.lifecycle("ℹ️  Configured Weld session serialization compatibility in domain.xml")
+            }
             if (!content.contains('ParkingLotConnectionPool')) {
                 def poolXml = '''    <jdbc-resource pool-name="ParkingLotConnectionPool" jndi-name="jdbc/ParkingLotResource"/>
     <jdbc-connection-pool is-isolation-level-guaranteed="false" is-connection-validation-required="true" connection-validation-method="auto-commit" datasource-classname="com.mysql.cj.jdbc.MysqlDataSource" name="ParkingLotConnectionPool" res-type="javax.sql.XADataSource">

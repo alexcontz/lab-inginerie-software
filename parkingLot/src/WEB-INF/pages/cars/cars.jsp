@@ -27,8 +27,17 @@
                         ${car.ownerName}
                     </div>
                     <div class="col">
+                        <c:choose>
+                            <c:when test="${car.photoAvailable}">
+                                <img src="${pageContext.request.contextPath}/CarPhotos?id=${car.id}" alt="Photo of ${car.licensePlate}" class="img-thumbnail" style="max-width: 120px; max-height: 90px">
+                            </c:when>
+                            <c:otherwise>No photo</c:otherwise>
+                        </c:choose>
+                    </div>
+                    <div class="col">
                         <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
                             <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditCar?id=${car.id}">Edit Car</a>
+                            <a class="btn btn-outline-secondary" href="${pageContext.request.contextPath}/AddCarPhoto?id=${car.id}">Add / Replace Photo</a>
                         </c:if>
                     </div>
                 </div>

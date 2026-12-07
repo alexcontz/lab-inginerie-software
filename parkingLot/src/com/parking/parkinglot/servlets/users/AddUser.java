@@ -1,4 +1,4 @@
-package com.parking.parkinglot.servlets;
+package com.parking.parkinglot.servlets.users;
 
 import com.parking.parkinglot.ejb.UsersBean;
 import jakarta.annotation.security.DeclareRoles;
@@ -24,8 +24,8 @@ public class AddUser extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.setAttribute("userGroups", new String[] {"READ_CARS", "WRITE_CARS", "READ_USERS", "WRITE_USERS"});
-        request.getRequestDispatcher("/WEB-INF/pages/addUser.jsp").forward(request, response);
+        request.setAttribute("userGroups", new String[] {"READ_CARS", "WRITE_CARS", "READ_USERS", "WRITE_USERS", "INVOICING"});
+        request.getRequestDispatcher("/WEB-INF/pages/users/addUser.jsp").forward(request, response);
     }
 
     @Override
@@ -33,6 +33,13 @@ public class AddUser extends HttpServlet {
         String username = request.getParameter("username");
         String email = request.getParameter("email");
         String password = request.getParameter("password");
+        if (username == null || username.isBlank() || username.length() > 100
+                || email == null || email.isBlank() || email.length() > 100
+                || !usersBean.isValidEmail(email)
+                || password == null || password.isBlank()) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Enter a valid username, email and password");
+            return;
+        }
         String[] userGroups = request.getParameterValues("user_groups");
         if (userGroups == null) {
             userGroups = new String[0];

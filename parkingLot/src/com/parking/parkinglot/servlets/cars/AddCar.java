@@ -1,5 +1,6 @@
-package com.parking.parkinglot.servlets;
+package com.parking.parkinglot.servlets.cars;
 
+import com.parking.parkinglot.common.IdParser;
 import com.parking.parkinglot.common.UserDto;
 import com.parking.parkinglot.ejb.CarsBean;
 import com.parking.parkinglot.ejb.UsersBean;
@@ -26,17 +27,32 @@ public class AddCar extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         List<UserDto> users = usersBean.findAllUsers();
         request.setAttribute("users", users);
-        request.getRequestDispatcher("/WEB-INF/pages/addCar.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/pages/cars/addCar.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String licensePlate = request.getParameter("license_plate");
         String parkingSpot = request.getParameter("parking_spot");
-        Long userId = Long.parseLong(request.getParameter("owner_id"));
+        Long userId = IdParser.parseId(request.getParameter("owner_id"), response, "Invalid owner id");
+        if (userId == null) {
+            return;
+        }
+        if (!validField(licensePlate) || !validField(parkingSpot)) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "License plate and parking spot must be 3 to 100 characters");
+            return;
+        }
+        if (usersBean.findById(userId) == null) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Owner not found");
+            return;
+        }
 
         carsBean.createCar(licensePlate, parkingSpot, userId);
 
         response.sendRedirect(request.getContextPath() + "/Cars");
+    }
+
+    private boolean validField(String value) {
+        return value != null && value.trim().length() >= 3 && value.trim().length() <= 100;
     }
 }
